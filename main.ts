@@ -34,7 +34,9 @@ const ENTRY =
 
 // The gate: /output/entry.txt must be UTF-8 text of 1 to 120 characters,
 // not only white space, a single line. Refuse to write anything that
-// breaks the gate.
+// breaks the gate. A trailing space or newline would count against the
+// 120 and would blunt the punchline, so the entry must also be exactly
+// itself — no leading or trailing whitespace of any kind.
 function validate(text: string): void {
   const chars = [...text].length;
   if (chars < 1 || chars > 120) {
@@ -42,6 +44,9 @@ function validate(text: string): void {
   }
   if (text.trim().length === 0) {
     throw new Error("entry is only white space");
+  }
+  if (text !== text.trim()) {
+    throw new Error("entry must not start or end with white space");
   }
   if (text.includes("\n") || text.includes("\r")) {
     throw new Error("entry must be a single line");
